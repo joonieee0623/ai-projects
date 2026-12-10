@@ -11,8 +11,10 @@ vehicle_ids = [
 capture = cv2.VideoCapture("traffic.mp4")
 previous_x_by_id = {}
 counted_ids = set()
+right_to_left_count = 0
+left_to_right_count = 0
 
-for frame_number in range(1, 31):
+for frame_number in range(1, 301):
     ok, frame = capture.read()
     if not ok:
         break
@@ -34,12 +36,17 @@ for frame_number in range(1, 31):
 
         if previous_x is not None:
             if previous_x > 300 >= center_x:
+                right_to_left_count += 1
                 print(f"프레임 {frame_number}, ID {track_id}: 오른쪽 → 왼쪽 통과")
                 counted_ids.add(track_id)
             elif previous_x < 300 < center_x:
+                left_to_right_count += 1
                 print(f"프레임 {frame_number}, ID {track_id}: 왼쪽 → 오른쪽 통과")
                 counted_ids.add(track_id)
 
         previous_x_by_id[track_id] = center_x
 
 capture.release()
+
+print(f"오른쪽 → 왼쪽 합계: {right_to_left_count}대")
+print(f"왼쪽 → 오른쪽 합계: {left_to_right_count}대")
